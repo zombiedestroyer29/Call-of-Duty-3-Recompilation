@@ -1,0 +1,15 @@
+project_name = "cod3mp"
+file_path = "assets/codmp_xenonf.xex"
+out_directory_path = "generated"
+
+setjmp_address = 0x82322010
+longjmp_address = 0x8231E400
+
+[functions]
+0x82298D38 = {size = 0x8}
+
+0x8228f178 = {}
+0x823d4800 = {}
+0x821853c0 = {}
+0x821c60b0 = {}
+0x824b63e8 = {}
