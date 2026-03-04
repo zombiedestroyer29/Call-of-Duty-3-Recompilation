@@ -5,6 +5,35 @@ out_directory_path = "generated"
 setjmp_address = 0x82322010
 longjmp_address = 0x8231E400
 
+[[midasm_hook]]
+address = 0x82483964
+name = "Com_PrintMessage_Hook"
+registers = ["r3"]
+after_instruction = false
+
+
+#mfctr temp implementation
+[[midasm_hook]]
+address = 0x821DE0F0
+name = "mfctrHook"
+registers = ["r3", "ctr"]
+after_instruction = false
+jump_address = 0x821DE0F4
+
+[[midasm_hook]]
+address = 0x821DE220
+name = "mfctrHook"
+registers = ["r3", "ctr"]
+after_instruction = false
+jump_address = 0x821DE224
+
+[[midasm_hook]]
+address = 0x821DE350
+name = "mfctrHook"
+registers = ["r3", "ctr"]
+after_instruction = false
+jump_address = 0x821DE354
+
 [functions]
 0x82298D38 = {size = 0x8}
 
@@ -13,3 +42,80 @@ longjmp_address = 0x8231E400
 0x821853c0 = {}
 0x821c60b0 = {}
 0x824b63e8 = {}
+
+#namedfuncs
+0x820DE980 = { name = "rex_std__mem_heap_free" }
+0x820E0E60 = { name = "rex_PoolAllocator__Release" }
+0x8231A6F0 = { name = "rex_sprintf_0" }
+0x8231C540 = { name = "rex_strncopy" }
+0x8231E0E0 = { name = "rex_memset" }
+0x8231E400 = { name = "rex_longjmp" }
+0x82322010 = { name = "rex_setjmp" }
+0x82417F78 = { name = "rex_main" }
+0x8247E628 = { name = "rex_Com_sprintf" }
+0x8247FA38 = { name = "rex_Cbuf_AddText" }
+0x82483898 = { name = "rex_Com_PrintMessage" }
+0x82484F70 = { name = "rex_Cmd_ExecuteServerString" }
+0x8248A490 = { name = "rex_Cmd_AddCommand" }
+0x8248A598 = { name = "rex_Cmd_AddServerCommand" }
+0x824C4EB8 = { name = "rex_AeThread___AeThread" }
+0x824C4F58 = { name = "rex_AeThreadManager__KillAllThreads" }
+0x824D3A10 = { name = "rex_AeThreadManager__Execute" }
+0x825074B0 = { name = "rex_SEH_InitLanguage" }
+0x825126B8 = { name = "rex_StopAllSceneAnims" }
+0x8252FB20 = { name = "rex_SV_InvertAim_f" }
+0x8252FB38 = { name = "rex_SV_QuickStart_f" }
+0x8252FB48 = { name = "rex_SV_Frontend_f" }
+0x8252FB90 = { name = "rex_SV_StringUsage_f" }
+0x8252FB98 = { name = "rex_SV_MapRestart_CheckPoint_f" }
+0x82530368 = { name = "rex_SV_LoadGameContinue_f" }
+0x82531180 = { name = "rex_SV_ExitGame_f" }
+0x825311C0 = { name = "rex_SV_NextMap_f" }
+0x82531E20 = { name = "rex_SV_Reboot_Command" }
+0x82533868 = { name = "rex_SV_MapRestart_Internal" }
+0x82533940 = { name = "rex_SV_DifficultyHard" }
+0x825339F0 = { name = "rex_SV_DifficultyMedium" }
+0x82533AA0 = { name = "rex_SV_DifficultyEasy" }
+0x82534688 = { name = "rex_SV_LoadMpExe_Command" }
+0x825349E8 = { name = "rex_SV_ReallyExitGame_f" }
+0x82534F18 = { name = "rex_SV_MapRestart" }
+0x82535250 = { name = "rex_SV_CheckLoadGame" }
+0x82535410 = { name = "rex_SV_LoadGameRestart_f" }
+0x82535478 = { name = "rex_SV_LoadGame_f" }
+0x825356B8 = { name = "rex_SV_MapRestart_f" }
+0x82535798 = { name = "rex_SV_MapRestart_0" }
+0x825357A0 = { name = "rex_SV_MapRestart_Command" }
+0x825357D8 = { name = "rex_SV_MapRestartComp_f" }
+0x82535810 = { name = "rex_SV_Frame" }
+0x825368B8 = { name = "rex_SV_map_f" }
+0x82536D58 = { name = "rex_SV_Devmap_f" }
+0x82536D88 = { name = "rex_SV_AddOperatorCommands" }
+0x82544668 = { name = "rex_Com_Crash_f" }
+0x825447E0 = { name = "rex_Com_Error" }
+0x825448A0 = { name = "rex_Com_Printf" }
+0x82547078 = { name = "rex_Com_Error_f" }
+0x825471A0 = { name = "rex_Com_SafeMode" }
+0x8254A468 = { name = "rex_Cvar_VariableIntegerValue" }
+0x8254DB28 = { name = "rex_Com_Freeze_f" }
+0x8254F0C8 = { name = "rex_Cvar_Set2" }
+0x8254F458 = { name = "rex_Cvar_Get" }
+0x8254F740 = { name = "rex_Com_WriteDefaults_f" }
+0x8254F7D0 = { name = "rex_Com_WriteConfig_f" }
+0x82550A08 = { name = "rex_FS_Startup" }
+0x82550DD8 = { name = "rex_FS_ReadFile" }
+0x82551170 = { name = "rex_Cvar_SetFromCvar_f" }
+0x82551208 = { name = "rex_Cvar_Set_f" }
+0x82551378 = { name = "rex_Cvar_Toggle_f" }
+0x825518F8 = { name = "rex_Com_StartupVariable" }
+0x82551F70 = { name = "rex_Cvar_Restart_f" }
+0x82552030 = { name = "rex_Cvar_Reset_f" }
+0x82552090 = { name = "rex_Cvar_SetA_f" }
+0x82552120 = { name = "rex_Cvar_SetS_f" }
+0x82552248 = { name = "rex_Cvar_SetValue" }
+0x82552460 = { name = "rex_FS_InitFilesystem" }
+0x825528E8 = { name = "rex_Cvar_AddCommands" }
+0x82552990 = { name = "rex_Cvar_Init" }
+0x82557078 = { name = "rex_Com_Quit_f" }
+0x825575F8 = { name = "rex_Com_Shutdown" }
+0x82557D60 = { name = "rex_Com_Frame" }
+0x825583F8 = { name = "rex_Com_Init" }

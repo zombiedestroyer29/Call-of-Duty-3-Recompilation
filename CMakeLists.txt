@@ -34,7 +34,7 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/generated/sources.cmake")
 endif()
 
 if(WIN32)
-    add_executable(cod3mp WIN32 ${COD3MP_SOURCES})
+    add_executable(cod3mp WIN32 ${COD3MP_SOURCES} "src/t3_engine/com.cpp" "src/t3_engine/common.h")
 else()
     add_executable(cod3mp ${COD3MP_SOURCES})
 endif()

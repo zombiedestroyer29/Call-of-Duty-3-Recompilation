@@ -37,8 +37,14 @@ PPC_STUB(_XamUserCreateStatsEnumerator);
 PPC_STUB(_XamShowGamerCardUIForXUID);
 PPC_STUB(_XamShowMarketplaceUI);
 
+//bypass XamNetDLLCreateKey
 int NetCreateKey_fix() {
     return 1;
 }
 PPC_HOOK(sub_821B06C0, NetCreateKey_fix);
 PPC_HOOK(sub_821B06F8, NetCreateKey_fix);
+
+//temporary mfctr implementation
+void mfctrHook(PPCRegister& r3, PPCRegister& ctr) {
+    r3.u32 = ctr.u32;
+}
